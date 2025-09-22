@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengumumen', function (Blueprint $table) {
-            $table->id();
+        Schema::create('pengumumen',  callback: function (Blueprint $table): void {
+            $table->bigIncrements(column: 'id');
+            $table->String(column: 'judul');
+            $table->text(column: 'isi');
+            $table->date(column: 'tanggal publikasi');
+            $table->boolean(column: 'status publikasi')->default(value: false);
             $table->timestamps();
         });
     }
